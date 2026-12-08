@@ -30,8 +30,6 @@ dat <-
     .name_repair=name_repair,
     col_types="text")
 
-glimpse(dat)
-
 table(dat$code, useNA="ifany")
 
 table(dat$green_db_collection_name, useNA="ifany")
@@ -78,7 +76,18 @@ table(dat$qc, useNA="ifany")
 table(dat$qc_status, useNA="ifany")
 
 odat <-
-  dat
+  select(
+    dat,
+    id=use_sample_name, 
+    alt_id,
+    green_db_collection_name,
+    ifi,
+    life_history, 
+    ploidy,
+    sex=sex_id,
+    locus_count=count) |>
+  mutate(ifi=as.numeric(ifi))
+
 
 dat <-
   filter(
@@ -99,13 +108,7 @@ dat <-
     27:358) |>
   mutate(ifi=as.numeric(ifi))
 
-glimpse(dat)
-
-
-
-excel_sheets(
-  path="../data-from-Sayre/11-27 2022-2023 Genetics Individual_wd.xlsx",
-)
+excel_sheets(path="../data-from-Sayre/11-27 2022-2023 Genetics Individual_wd.xlsx")
 
 dat_11_27_2022_2023_Genetics_Individual_wd <- 
   read_excel(
@@ -113,8 +116,6 @@ dat_11_27_2022_2023_Genetics_Individual_wd <-
     sheet="Sheet1", 
     .name_repair=name_repair,
     col_types="text")
-
-glimpse(dat_11_27_2022_2023_Genetics_Individual_wd)
 
 read_excel(
   path="../data-from-Sayre/11-27 2022-2023 Genetics Individual_wd.xlsx",
@@ -125,12 +126,7 @@ read_excel(
 # unlabeled vector of genetic_label's 
 # not imported
 
-
-
-
-excel_sheets(
-  path="../data-from-Sayre/2018-2019 Nisqually_Chinook_genotyping_report-With Bio Data (2020-06-18).xlsx",
-)
+excel_sheets(path="../data-from-Sayre/2018-2019 Nisqually_Chinook_genotyping_report-With Bio Data (2020-06-18).xlsx")
 
 read_excel(
   path="../data-from-Sayre/2018-2019 Nisqually_Chinook_genotyping_report-With Bio Data (2020-06-18).xlsx",
@@ -145,13 +141,7 @@ dat_2018_2019_Nisqually_Chinook_genotyping_report_With_Bio_Data <-
     .name_repair=name_repair,
     col_types="text")
 
-glimpse(dat_2018_2019_Nisqually_Chinook_genotyping_report_With_Bio_Data)
-
-
-
-excel_sheets(
-  path="../data-from-Sayre/2020-2023 Genetics Individual&Batch 12-5.xlsx",
-)
+excel_sheets("../data-from-Sayre/2020-2023 Genetics Individual&Batch 12-5.xlsx")
 
 read_excel(
   path="../data-from-Sayre/2020-2023 Genetics Individual&Batch 12-5.xlsx",
@@ -176,19 +166,8 @@ dat_2_2020_2023_Genetics_Individual_Batch_12_5 <-
     .name_repair=name_repair,
     col_types="text")
 
-glimpse(dat_2_2020_2023_Genetics_Individual_Batch_12_5)
 
-
-
-
-
-
-
-
-
-excel_sheets(
-  path="../data-from-Sayre/2025 Nisqually CH Genetics.xlsx",
-)
+excel_sheets("../data-from-Sayre/2025 Nisqually CH Genetics.xlsx")
 
 read_excel(
   path="../data-from-Sayre/2025 Nisqually CH Genetics.xlsx",
@@ -201,19 +180,7 @@ dat_2025_Nisqually_CH_Genetics <-
     .name_repair=name_repair,
     col_types="text")
 
-glimpse(dat_2025_Nisqually_CH_Genetics)
-
-
-
-
-
-
-
-
-
-excel_sheets(
-  path="../data-from-Sayre/Adult to Smolt Gen. Study- B.Y. 2017 & 2019 (List of Samples To Be Analyzed).xlsx",
-)
+excel_sheets("../data-from-Sayre/Adult to Smolt Gen. Study- B.Y. 2017 & 2019 (List of Samples To Be Analyzed).xlsx")
 
 read_excel(
   path="../data-from-Sayre/Adult to Smolt Gen. Study- B.Y. 2017 & 2019 (List of Samples To Be Analyzed).xlsx",
@@ -228,15 +195,7 @@ dat_2017_18_19_20_Adult_Juv__Gen_ <-
     .name_repair=name_repair,
     col_types="text")
 
-glimpse(dat_2017_18_19_20_Adult_Juv__Gen_)
-
-
-
-
-
-excel_sheets(
-  path="../data-from-Sayre/genetics sample numbers checking v2.xlsx",
-)
+excel_sheets("../data-from-Sayre/genetics sample numbers checking v2.xlsx")
 
 read_excel(
   path="../data-from-Sayre/genetics sample numbers checking v2.xlsx",
@@ -251,9 +210,6 @@ dat_spawning_ground <-
     .name_repair=name_repair,
     col_types="text")
 
-glimpse(dat_spawning_ground)
-
-
 dat_weir <- 
   read_excel(
     path="../data-from-Sayre/genetics sample numbers checking v2.xlsx",
@@ -261,8 +217,23 @@ dat_weir <-
     .name_repair=name_repair,
     col_types="text")
 
-glimpse(dat_weir)
+excel_sheets("../data-from-Walker/Nisqually Chinook Genetics.xlsx")
 
+dat_2024_25_Outstanding <- 
+  read_excel(
+    path="../data-from-Walker/Nisqually Chinook Genetics.xlsx",
+    skip=1,
+    sheet="Outstanding",
+    .name_repair=name_repair,
+    col_types="text")
+
+dat_2024_25_Results <- 
+  read_excel(
+    path="../data-from-Walker/Nisqually Chinook Genetics.xlsx",
+    skip=1,
+    sheet="Results",
+    .name_repair=name_repair,
+    col_types="text")
 
 dat_1_2020_2023_Genetics_Individual_Batch_12_5 |> names() |> sort() 
 dat_11_27_2022_2023_Genetics_Individual_wd |> names() |> sort() 
@@ -271,6 +242,8 @@ dat_2018_2019_Nisqually_Chinook_genotyping_report_With_Bio_Data |> names() |> so
 dat_2025_Nisqually_CH_Genetics |> names() |> sort() 
 dat_spawning_ground |> names() |> sort() 
 dat_weir |> names() |> sort()
+dat_2024_25_Outstanding |> names() |> sort()
+dat_2024_25_Results |> names() |> sort()
 
 dat_bio <-
   bind_rows(
@@ -280,8 +253,12 @@ dat_bio <-
     `2018-2019 Nisqually_Chinook_genotyping_report-With Bio Data (2020-06-18).xlsx`=dat_2018_2019_Nisqually_Chinook_genotyping_report_With_Bio_Data, 
     `2025 Nisqually CH Genetics.xlsx`=dat_2025_Nisqually_CH_Genetics, 
     `genetics sample numbers checking v2$spawning ground.xlsx`=dat_spawning_ground, 
-    `genetics sample numbers checking v2$weir.xlsx`=rename(dat_weir, comment=comments, genetic_sample=genetic_sample_), 
+    `genetics sample numbers checking v2$weir.xlsx`=rename(dat_weir, comment=comments, genetic_sample=genetic_sample_),
+    `Nisqually Chinook Genetics$Outstanding.xlsx`=dat_2024_25_Outstanding,
+    `Nisqually Chinook Genetics$Results.xlsx`=rename(dat_2024_25_Results, wdfw_id=sample_name_1, sex_id=genetic_sex_id, species=genetic_species_id, genetic_label=sample_name_2),
     .id="spreadsheet")
+
+names(dat_bio)
 
 dat_bio <- 
   mutate(
@@ -400,7 +377,7 @@ table(dat_bio$sex_type_description, useNA="ifany")
 dat_bio$sex_type_description <- 
   replace_values(
     dat_bio$sex_type_description, 
-    "Unknown" ~ NA)
+    c("Unknown", "NA") ~ NA)
 
 dat_bio <-
   mutate(dat_bio, lh=ifelse(test=sex_type_description=="Precocious Male", yes="jack", no=lh))
@@ -433,7 +410,7 @@ dat_bio$mark_types <-
     c("Ad Mark", "Adipose Clip, Unknown Coded Wire Tag") ~ "Adipose Clip",
     "Adipose Clip, Coded Wire Tag" ~ "Adipose Clip, CWT",
     "No Adipose Clip, Coded Wire Tag" ~ "CWT",
-    c("Unknown", "Unknown Adipose Clip", "Unknown Adipose Clip, Unknown Coded Wire Tag") ~ NA)
+    c("Unknown", "Unknown Adipose Clip", "Unknown Adipose Clip, Unknown Coded Wire Tag", "Undetermined") ~ NA)
 
 
 table(dat_bio$ad_clip, useNA="ifany")
@@ -516,15 +493,14 @@ sgs2012$wdfw_id <-
 #######################################################################################################
 weir2013 <- 
   filter(dat_bio, spreadsheet=="genetics sample numbers checking v2$weir.xlsx", sample_year==2013) |>
-  filter(genetic_sample!=2) |>
+  # filter(genetic_sample!=2) |>
   arrange(genetic_sample)
 
 wd2013 <- 
   filter(dat, green_db_collection_name=="2013  Nisqually Weir Chinook") |> 
   select(1:2, 5, 7)
 
-weir2013$sex[c(1, 3:31)]
-wd2013$sex[1:30]
+cbind(weir2013$sex[c(3:103)], wd2013$sex[1:101])
 
 wd2013 %>% 
   print(n=nrow(.))
@@ -594,7 +570,6 @@ wd2014 <-
 wd2014 %>% 
   print(n=nrow(.))
 
-
 #######################################################################################################
 # incomplete
 #######################################################################################################
@@ -611,6 +586,8 @@ filter(dat, grepl(pattern="^15", id)) |>
   select(1:2, 5) %>% 
   print(n=nrow(.))
 
+yday("2015-03-03")
+yday("2015-07-21")
 
 # 2016
 # no genotypes or bio data
@@ -654,7 +631,7 @@ a2017 <-
   left_join(x=a2017[-8], y=rename(d2017, wdfw_id=id), by=join_by(nit_gen_sample_id_code==alt_id)) |> 
   relocate(wdfw_id, .before=match)
 
-
+#
 a2017$nit_gen_sample_id_code[18:45]
 
 a2017$wdfw_id[18:45] <-
@@ -668,13 +645,22 @@ anti_join(x=d2017, y=a2017, by=join_by(id==wdfw_id)) %>%
 # 2018
 a2018 <- 
   filter(dat_bio, sample_year==2018) |> 
-  # mutate(nit_gen_sample_id_code=as.numeric(nit_gen_sample_id_code)) |>
+  mutate(nit_gen_sample_id_code=as.numeric(nit_gen_sample_id_code)) |>
   arrange(wdfw_id, nit_gen_sample_id_code)
 
 
 d2018 <- 
   filter(dat, grepl(pattern="^18", id)) |> 
-  select(1:2, 5, 7)
+  select(1:2, 5, 7) |> 
+  mutate(alt_id=na_if(x=alt_id, y="NA"), id2=str_extract(string=id, pattern="^\\w{8}"))
+
+group_by(d2018, id2) |> 
+  filter(life_history=="juvenile") |> 
+  count() %>% 
+  print(n=nrow(.))
+
+
+yday("2018-02-15")
 
 d2018 %>% 
   print(n=nrow(.))
@@ -755,7 +741,22 @@ a2019 <-
   bind_rows(a2019_na, a2019_no) |> 
   arrange(wdfw_id)
 
+a2019_na |> rm()
+a2019_no |> rm()
 
+
+# 2020
+a2020 <- 
+  filter(dat_bio, sample_year==2020, !is.na(wdfw_id))
+
+d2020 <- 
+  filter(dat, grepl(pattern="^20", id)) |> 
+  select(1:2, 5, 7) |> 
+  mutate(alt_id=na_if(x=alt_id, y="NA")) |>
+  filter(!is.na(alt_id))
+
+d2020 %>% 
+  print(n=nrow(.))
 
 
 # 2021
@@ -764,16 +765,31 @@ a2021 <-
 
 d2021 <- 
   filter(dat, grepl(pattern="^21", id)) |> 
-  select(1:2)
+  select(1:2) |> 
+  mutate(alt_id=na_if(x=alt_id, y="NA"))
 
+unique(a2021$genetic_label) |> sort()
 
 a2021$genetic_label <-
   gsub(pattern="GEN_SG_21_", replacement="Gen_SG_21-", a2021$genetic_label)
 
-a2021 <- 
-  left_join(x=a2021[-8], y=rename(d2021, wdfw_id=id), by=join_by(genetic_label==alt_id)) |> 
+a2021_0  <- filter(a2021, is.na(wdfw_id))
+
+a2021  <- filter(a2021, !is.na(wdfw_id))
+
+a2021_0 <- 
+  left_join(x=a2021_0[-8], y=rename(d2021, wdfw_id=id), by=join_by(genetic_label==alt_id)) |> 
   relocate(wdfw_id, .before=match)
 
+a2021 <- 
+  bind_rows(a2021_0, a2021) |> 
+  filter(!is.na(wdfw_id)) |> 
+  distinct(wdfw_id, .keep_all=TRUE)
+
+rm(a2021_0)
+
+d2021 %>% 
+  print(n=nrow(.))
 
 
 # 2022
@@ -782,17 +798,28 @@ a2022 <-
 
 d2022 <- 
   filter(dat, grepl(pattern="^22", id)) |> 
-  select(1:2)
+  select(1:2) |> 
+  mutate(alt_id=na_if(x=alt_id, y="NA"))
+
 
 a2022$genetic_label <- 
   gsub(pattern=" ", replacement="", a2022$genetic_label)
 
-a2022 <- 
-  distinct(a2022, genetic_label, .keep_all=TRUE)
+a2022_0  <- filter(a2022, is.na(wdfw_id))
+
+a2022  <- filter(a2022, !is.na(wdfw_id))
+
+a2022_0 <- 
+  left_join(x=a2022_0[-8], y=rename(d2022, wdfw_id=id), by=join_by(genetic_label==alt_id)) |> 
+  relocate(wdfw_id, .before=match)
 
 a2022 <- 
-  left_join(x=a2022[-8], y=rename(d2022, wdfw_id=id), by=join_by(genetic_label==alt_id)) |> 
-  relocate(wdfw_id, .before=match)
+  bind_rows(a2022_0, a2022) |> 
+  filter(!is.na(wdfw_id)) |> 
+  distinct(wdfw_id, .keep_all=TRUE)
+
+rm(a2022_0)
+
 
 
 # 2023
@@ -801,42 +828,85 @@ a2023 <-
 
 d2023 <- 
   filter(dat, grepl(pattern="^23", id)) |> 
-  select(1:2)
+  select(1:2) |> 
+  mutate(alt_id=na_if(x=alt_id, y="NA"))
+
+
 
 a2023$genetic_label <- 
   gsub(pattern=" ", replacement="", a2023$genetic_label) |>
   gsub(pattern="CH.Gen.Trad2023", replacement="CH.Gten.Trad2023", fixed=TRUE)
 
-a2023 <- 
-  distinct(a2023, genetic_label, .keep_all=TRUE)
 
-"CH.Gten.Trad2023-8"
-'CH.Gen.Trad2023-8'
 
-a2023 <- 
-  left_join(x=a2023[-8], y=rename(d2023, wdfw_id=id), by=join_by(genetic_label==alt_id)) |> 
+a2023_0  <- filter(a2023, is.na(wdfw_id))
+
+a2023  <- filter(a2023, !is.na(wdfw_id))
+
+a2023_0 <- 
+  left_join(x=a2023_0[-8], y=rename(d2023, wdfw_id=id), by=join_by(genetic_label==alt_id)) |> 
   relocate(wdfw_id, .before=match)
 
-a2023$genetic_label[355]
-  
-a2023$wdfw_id[355] <- 
-  "23NF0052"
+a2023 <- 
+  bind_rows(a2023_0, a2023) |> 
+  filter(!is.na(wdfw_id)) |> 
+  arrange(desc(spreadsheet)) |>
+  distinct(wdfw_id, .keep_all=TRUE)
 
-a2023$genetic_label[382]
 
-a2023$wdfw_id[382] <- 
-  "23NF0056"
+
+rm(a2023_0)
+
+anti_join(x=d2023, y=a2023, by=join_by(alt_id==genetic_label)) %>% 
+  print(n=nrow(.))
+
+anti_join(x=a2023, y=d2023, by=join_by(genetic_label==alt_id)) %>% 
+  glimpse()
+
+
 
 # 2024
-# no bio data
-filter(dat, grepl(pattern="^24", id)) |> 
-  select(1:2) %>% 
-  print(n=nrow(.))
+a2024 <- 
+  filter(dat_bio, sample_year==2024)
+
+d2024 <- 
+  filter(dat, grepl(pattern="^24", id)) |> 
+  select(1:2, 5, 7) |> 
+  mutate(alt_id=na_if(x=alt_id, y="NA"))
+
+filter(d2024, !is.na(alt_id)) %>% print(n=nrow(.))
+
+a2024$nit_sample_name <- 
+  gsub(pattern=" ", replacement="", a2024$nit_sample_name)
+
+
+a2024_0  <- filter(a2024, is.na(nit_sample_name))
+
+a2024  <- filter(a2024, !is.na(nit_sample_name))
+
+a2024_0$nit_sample_name <- 
+  paste0("GEN_SpnGnd_24-", a2024_0$dna_number)
+
+a2024_0 <- 
+  left_join(x=a2024_0[-8], y=select(d2024, wdfw_id=id, nit_sample_name=alt_id)) |> 
+  relocate(wdfw_id, .before=match)
+
+
+a2024 <- 
+  bind_rows(a2024_0, a2024) |> 
+  filter(!is.na(wdfw_id)) |> 
+  arrange(wdfw_id) |>
+  distinct(wdfw_id, .keep_all=TRUE)
+
+rm(a2024_0)
+
+
+
 
 # 2025
 a2025 <- 
   filter(dat_bio, sample_year==2025) |>
-  arrange(nit_sample_name)
+  arrange(type, dna_number)
 
 a2025$nit_sample_name <- 
   gsub(pattern=" ", replacement="", a2025$nit_sample_name) |>
@@ -844,7 +914,11 @@ a2025$nit_sample_name <-
 
 d2025 <- 
   filter(dat, grepl(pattern="^25", id)) |> 
-  select(1:2, 5, 7)
+  select(1:2, 5, 7) |> 
+  mutate(alt_id=na_if(x=alt_id, y="NA"))
+
+a2025 <- 
+  distinct(a2025, nit_sample_name, .keep_all=TRUE)
 
 a2025 <- 
   left_join(
@@ -856,33 +930,18 @@ a2025 <-
 anti_join(x=d2025, y=a2025, by=join_by(alt_id==nit_sample_name)) %>% 
   print(n=nrow(.))
 
-a2025_na <- 
-  filter(a2025, is.na(wdfw_id))
 
-################################################################################
-# looks like the n=49 samples in a2025_na were not genotyped
-################################################################################
-
-a2025_na_SpnGnd <- 
-  filter(a2025_na, grepl(pattern="SpnGnd", nit_sample_name)) |> 
-  arrange(dna_number)
-
-a2025_na_CIR <- 
-  filter(a2025_na, grepl(pattern="CIR", nit_sample_name)) |> 
-  arrange(dna_number)
-
-a2025_na_Trad <- 
-  filter(a2025_na, grepl(pattern="Trad", nit_sample_name)) |> 
-  arrange(dna_number)
-
-################################################################################
-# 
-################################################################################
+# looks like n=49 samples in a2025 were not genotyped
+a2025 <- 
+  filter(a2025, !is.na(wdfw_id), .keep_all=TRUE) |> 
+  distinct(wdfw_id, .keep_all=TRUE) |> 
+  arrange(wdfw_id)
 
 
+#
 table(dat$life_history, useNA="ifany")
 
-table(dat$green_db_collection_name, useNA="ifany") |> 
+table(odat$green_db_collection_name, useNA="ifany") |> 
   enframe() |> 
   mutate(value=as.numeric(value)) %>% 
   print(n=nrow(.))
@@ -896,24 +955,174 @@ table(dat$green_db_collection_name, useNA="ifany") |>
 
 # 2016 no genotypes or bio data
 
-# 2024 no bio data
-
 # 2019 only year with bio data for smolts
 
 
 bio <-
-  bind_rows(weir2012, sgs2012, weir2013, sgs2013, weir2014, a2017, a2018, a2019, a2021, a2022, a2023, a2025) |>
+  bind_rows(weir2012, sgs2012, weir2013, sgs2013, weir2014, a2017, mutate(a2018, nit_gen_sample_id_code=as.character(nit_gen_sample_id_code)), a2019, a2020, a2021, a2022, a2023, a2024, a2025) |>
   filter(!is.na(wdfw_id)) |>
   arrange(wdfw_id) |> 
   distinct(wdfw_id, .keep_all=TRUE)
-
-8444/8772
 
 bio[2787, 'length_cm'] <- 
   NA
 
 bio <- 
   mutate(bio, wdfw_code=str_extract(wdfw_id, "^\\w{4}"))
+
+names(bio) |> sort()
+
+table(bio$delivery_date)
+table(bio$scale_sample_, useNA="ifany")
+table(bio$gilbert_rich, useNA="ifany")
+
+table(bio$age, useNA="ifany")
+
+bio$age <- 
+  replace_values(
+    bio$age, 
+    "3" ~ "31",
+    "4" ~ "41",
+    c("unread/unreadable", "unreadable") ~ NA)
+
+bio[22:23] |> distinct()
+
+bio <- 
+  separate_wider_position(
+    data=bio, 
+    cols=22:23, 
+    widths=c(N=1, n=1), 
+    names_sep="_", 
+    too_few="align_start", 
+    cols_remove=FALSE)
+
+
+names(bio)
+
+table(bio$life_stage, useNA="ifany")
+
+bio$life_stage <- 
+  replace_values(
+    bio$life_stage, 
+    "Adult" ~ "adult",
+    "Jack" ~ "jack",
+    "Unkn" ~ NA)
+
+table(bio$sex_type_description, useNA="ifany")
+
+table(bio$handling, useNA="ifany")
+
+bio$handling <- 
+  replace_values(bio$handling, "Trucking" ~ "Trucked")
+
+table(bio$sheet, useNA="ifany")
+
+bio$sheet <- 
+  replace_values(bio$sheet, "NA" ~ NA)
+
+table(bio$row, useNA="ifany")
+
+bio$row <- 
+  replace_values(bio$row, "NA" ~ NA)
+
+table(bio$column, useNA="ifany")
+
+bio$column <- 
+  replace_values(bio$column, "NA" ~ NA)
+
+bio$column <- 
+  as.numeric(bio$column)
+
+table(bio$release_location, useNA="ifany")
+
+bio$release_location <- 
+  replace_values(bio$release_location, "Unknown" ~ NA)
+
+
+table(bio$release_to_recovery, useNA="ifany")
+
+bio$release_to_recovery <- 
+  replace_values(
+    bio$release_to_recovery, 
+    c("Carcass Not Recovered", "Unknown") ~ NA)
+
+bio$release_to_recovery <- 
+  as.numeric(bio$release_to_recovery)
+
+table(bio$j_t_rec_location, useNA="ifany")
+
+#
+table(bio$recovery_status, useNA="ifany")
+
+table(bio$carcass_spawn_status, useNA="ifany")
+
+bio$carcass_spawn_status <- 
+  replace_values(
+    bio$carcass_spawn_status, 
+    c("Carcass Not Recovered", "Unknown", "unknown") ~ NA)
+
+
+table(bio$category, useNA="ifany")
+
+table(bio$type, useNA="ifany")
+
+bio$type <- 
+  replace_values(
+    bio$type, 
+    c("mainstem spawning grounds", "spawning ground") ~ "spawning grounds")
+
+table(bio$live_release, useNA="ifany")
+
+table(bio$location, useNA="ifany")
+
+table(bio$j_t_rec_location, useNA="ifany")
+
+bio$j_t_rec_location <- 
+  replace_values(
+    bio$j_t_rec_location, 
+    c("Mashel River (Reach RM 3.2 -0)", "Mashell River (Reach RM 3.2 -0)") ~ "Mashel 0-3.2",
+    "Nisqually Mainstem ( Reach RM 26.1 -22)" ~ "Nisqually 21.6-26.2",
+    "Ohop (Reach RM 6.1 to 5.7)" ~ "Ohop 5.7-6.1",
+    "Carcass Not Recovered" ~ NA)
+
+bio$location <- 
+  replace_values(
+    bio$location, 
+    c("Mashel 0-0.5", "Mashel R. Rm 0-3.2", "Mashel RM 0-3.2") ~ "Mashel 0-3.2",
+    c("nisqually 21.6-26.2", "Nisqually Mainstem RM 21.6-26.2", "Nisqually RM 21.6-26.2") ~ "Nisqually 21.6-26.2",
+    "Ohop (Reach RM 6.1 to 5.7)" ~ "Ohop 5.7-6.1",
+    "Nisqually RM 3.2-12.5" ~ "Nisqually 3.2-12.6",
+    "Nisqually 12.7-21.6" ~ "Nisqually 12.6-21.6",
+    "Yelm Cr. 0-.7" ~ "Yelm 0-0.7")
+
+
+table(bio$release_action, useNA="ifany")
+
+table(bio$release_condition, useNA="ifany")
+
+table(bio$predation, useNA="ifany")
+
+table(bio$spawn_status, useNA="ifany")
+
+bio$spawn_status <- 
+  replace_values(
+    bio$spawn_status, 
+    "1" ~ "1 Unspawned",
+    "2" ~ "2 Partially Spawned",
+    "3" ~ "3 Spawned",
+    "Unknown" ~ NA)
+
+table(bio$jaw_tag_number, useNA="ifany")
+
+table(bio$county_or_side_of_river, useNA="ifany")
+
+table(bio$weather, useNA="ifany")
+
+table(bio$wdfw_code, useNA="ifany")
+
+table(bio$lh, bio$life_stage, useNA="ifany")
+
+names(bio)
 
 gen <- 
   filter(dat, grepl(pattern="^12|^13|^14|^15|^16|^17|^18|^19|^20|^21|^22|^23|^24|^25", id)) |> 
@@ -932,11 +1141,23 @@ left_join(
   y=group_by(bio, wdfw_code) |> count() |> ungroup(), 
   by=join_by(code==wdfw_code), 
   suffix=c("_genetic", "_biodata"))  %>% 
-  write_csv("../data/genetic-biodata-summary.csv", na="0")
+  write_csv("../data/updated-genetic-biodata-summary.csv", na="0")
 
-8444/19489
+inner_join(
+  x=gen, 
+  y=select(bio, id=wdfw_id, code=wdfw_code), 
+  by=join_by(), 
+  suffix=c("_genetic", "_biodata")) 
 
-#   read_tsv(file="Green_DB_collection_name__origin.tsv")
+
+glimpse(bio)
+
+saveRDS(bio, "../data/bio-00.RDS")
+saveRDS(dat, "../data/dat-00.RDS")
+saveRDS(odat, "../data/odat-00.RDS")
+saveRDS(gen, "../data/gen-00.RDS")
+
+
 # 
 # dat <- 
 #   mutate(
